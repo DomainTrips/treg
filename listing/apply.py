@@ -56,9 +56,11 @@ else:
 fx = root / "src/treg/catalog/fx.yaml"
 lines = fx.read_text(encoding="utf-8").splitlines(keepends=True)
 if not any(l.startswith("  domaintrips:") for l in lines):
-    at = next(i for i, l in enumerate(lines) if l.startswith("rates_to_usd:"))
-    while at > 0 and not lines[at - 1].strip():
-        at -= 1
+    start = next(i for i, l in enumerate(lines) if l.startswith("credit_rates_usd:"))
+    end = next(i for i in range(start + 1, len(lines)) if lines[i][:1] not in (" ", "#", "\n", "\r"))
+    at = next(i for i in range(start + 1, end) if lines[i].startswith("  crawl4ai:")) + 1
+    while at < end and lines[at].startswith("    "):
+        at += 1
     lines.insert(at, FX)
     fx.write_text("".join(lines), encoding="utf-8")
     print("fx: added")

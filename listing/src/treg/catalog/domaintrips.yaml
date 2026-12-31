@@ -13,6 +13,10 @@ defaults:
   settle: {reported: {path: response.credits.charged, unit: credit}}
   expect: {path: response.success, op: equals, value: true}
 proposed_capabilities:
+  domains.dns.records: "Read a domain's DNS records"
+  domains.mail.security: "Check a domain's mail security (SPF, DMARC, DKIM)"
+  domains.whois.lookup: "Get a domain's registration record (whois)"
+  domains.availability.check: "Check whether domain names are taken"
   domains.ssl.check: "Grade a server's SSL/TLS setup and certificate chain"
   domains.dns.propagation: "Check whether a DNS change has reached resolvers worldwide"
   domains.subdomains.list: "Find the subdomains of a domain"

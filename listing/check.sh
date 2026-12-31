@@ -11,6 +11,7 @@ cd treg
 git remote get-url upstream >/dev/null 2>&1 || git remote add upstream https://github.com/superdesigndev/treg.git
 git fetch -q upstream
 git checkout -q -B add-domaintrips upstream/main
+git reset -q --hard upstream/main
 
 rm -rf /tmp/dt-listing
 git clone -q --depth 1 -b listing-tools https://github.com/DomainTrips/treg.git /tmp/dt-listing
@@ -23,7 +24,7 @@ echo "== probe, valid key: HTTP $(curl -s -o /dev/null -w '%{http_code}' -H "X-A
 echo "== probe, invalid key: $(curl -s -H 'X-API-Key: sk_invalid_000' https://api.domaintrips.com/v1/monitor/webhooks)"
 
 echo "== catalog_added";    uv run --frozen python scripts/catalog_added.py
-echo "== catalog_validate"; uv run --frozen python scripts/catalog_validate.py --base upstream/main
+echo "== catalog_validate"; uv run --frozen python scripts/catalog_validate.py --base upstream/main 2>&1 | grep -E 'domaintrips|^(FAIL|OK|PASS)'
 echo "== opt-out test";     uv run --frozen python -m pytest -q tests/test_suppression_catalog_coverage.py
 echo "== live verify";      TREG_CATALOG_CRED="$DT_KEY" uv run --frozen python scripts/catalog_verify.py domaintrips
 echo "== DONE"
