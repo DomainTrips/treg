@@ -41,8 +41,9 @@ endpoints:
       body:
         domain: {type: string, required: true, maxLength: 253, note: "a domain name without the protocol or a path", example: github.com}
     test_request: {body: {domain: github.com}}
-    price: {value: '19', currency: credit, per: 1, unit: call, note: "Only a successful call is charged."}
+    price: {value: '19', currency: credit, per: 1, unit: call, note: "An unregistered domain is charged like any other answer."}
     miss: {when: {path: response.data.registered, op: equals, value: false}}
+    bill: {miss: charged}
     docs_url: https://domaintrips.com/docs
 
   - id: domaintrips.domains.dns.records
@@ -148,7 +149,7 @@ endpoints:
         depth: {type: string, required: false, note: "how thorough the search is; fast gives the quickest answer", example: fast}
     test_request: {body: {domain: github.com, depth: fast}}
     price: {value: '60', currency: credit, per: 1, unit: call, note: "Only a successful call is charged."}
-    miss: {when: {path: response.data.subdomains, op: empty}}
+    miss: {status: [404], means: "the domain does not exist in DNS (code domain_not_found); not charged"}
     docs_url: https://domaintrips.com/docs
 
   - id: domaintrips.domains.blocklist.check
