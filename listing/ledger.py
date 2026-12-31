@@ -35,7 +35,8 @@ MISSES = [
 
 def call(path, body):
     req = urllib.request.Request(BASE + path, data=json.dumps(body).encode(), method="POST",
-                                 headers={"X-API-Key": KEY, "Content-Type": "application/json"})
+                                 headers={"X-API-Key": KEY, "Content-Type": "application/json",
+                                          "User-Agent": "treg-listing-check/1.0"})
     start = time.time()
     try:
         with urllib.request.urlopen(req, timeout=180) as r:
